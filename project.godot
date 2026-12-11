@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Kintsugi 3D Viewer"
-run/main_scene="res://scenes/viewer_scene.tscn"
+run/main_scene="uid://bmmsv1log3xwv"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Kintsugi 3D Viewer"
 config/features=PackedStringArray("4.6", "GL Compatibility")
