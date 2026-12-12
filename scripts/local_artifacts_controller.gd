@@ -78,7 +78,10 @@ func _open_artifact_through_file(gltf_file_path : String):
 		_duplicate_model_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	refresh_artifacts()
 	_artifact_catalog_ui.refresh_list()
-	display_artifact_data(data)
+	
+	# The below line is commented out since we shouldn't need to reload the model
+	# -- and trying to can cause race conditions, or just outright failure.
+	#display_artifact_data(data)
 
 func open_artifact(data : ArtifactData):
 	#print("local")
