@@ -41,18 +41,6 @@ func assign_fetcher():
 		for artifact in artifacts:
 			if UrlReader.parameters["artifact"] == artifact.gltfUri.get_base_dir():
 				display_artifact_data(artifact)
-	
-	#print(OS.get_cmdline_args())
-	
-	var args = OS.get_cmdline_args()
-	_open_artifact_through_file(args[0])
-	#$"../new_ui_root/CenterContainer/Label".text += "\n" + arg
-	
-	#_open_artifact_through_file("C:\\Users\\BetanskiTyler\\test_directory\\guan-yu\\model.glb")
-	
-	## TESTING MODEL
-	#example_guan = get_parent().get_node("guan_model")
-
 
 func refresh_artifacts() -> Array[ArtifactData]:
 	if(Preferences.read_pref("offline mode")):
@@ -64,7 +52,6 @@ func refresh_artifacts() -> Array[ArtifactData]:
 		if artifacts.size() == 0:
 			artifacts = CacheManager.get_artifact_data()
 	return artifacts
-
 
 func display_artifact(index : int):
 	if index < artifacts.size():
@@ -103,9 +90,16 @@ func display_artifact_data(artifact: ArtifactData):
 	#loaded_artifact = RemoteGltfModel.create(artifact)
 	#add_child(loaded_artifact)
 	_on_model_begin_load()
-	loaded_artifact.preview_load_completed.connect(_on_model_preview_load_complete)
-	loaded_artifact.load_completed.connect(_on_model_load_complete)
-	loaded_artifact.load_progress.connect(_on_model_load_progress)
+	
+	if not loaded_artifact.preview_load_completed.is_connected(_on_model_preview_load_complete):
+		loaded_artifact.preview_load_completed.connect(_on_model_preview_load_complete)
+	
+	if not loaded_artifact.load_completed.is_connected(_on_model_load_complete):
+		loaded_artifact.load_completed.connect(_on_model_load_complete)
+	
+	if not loaded_artifact.load_progress.is_connected(_on_model_load_progress):
+		loaded_artifact.load_progress.connect(_on_model_load_progress)
+	
 	var result = await loaded_artifact.load_artifact()
 	
 	if result == 0:

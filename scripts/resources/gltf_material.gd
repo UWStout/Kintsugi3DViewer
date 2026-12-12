@@ -50,9 +50,20 @@ func load(parent : Node):
 	
 	if material.has("pbrMetallicRoughness"):
 		_load_pbr_material(material["pbrMetallicRoughness"])
+	else:
+		if _resources_loaded.has("albedoMap"):
+			_resources_loaded["albedoMap"] = true
+			_update_progress()
+		if _resources_loaded.has("metallicRoughnessTexture"):
+			_resources_loaded["ormMap"] = true
+			_update_progress()
 	
 	if material.has("normalTexture"):
 		_load_image(material["normalTexture"], "normalMap")
+	elif _resources_loaded.has("normalMap"):
+		_resources_loaded["normalMap"] = true
+		_update_progress()
+		
 	
 	if material.has("extras"):
 		_load_ibr_material(material["extras"])
@@ -65,38 +76,60 @@ func load(parent : Node):
 func _load_ibr_common_textures(ibr : Dictionary):
 	if ibr.has("basisFunctionsUri"):
 		_load_basis_functions(ibr)
+		
 	if ibr.has("specularWeights"):
 		_load_specular_weights(ibr["specularWeights"])
 
 func _load_pbr_material(pbr : Dictionary):
 	if pbr.has("baseColorTexture"):
 		_load_image(pbr["baseColorTexture"], "albedoMap")
-	elif pbr.has("baseColorFactor"):
+	elif _resources_loaded.has("albedoMap"):
+		_resources_loaded["albedoMap"] = true
+		_update_progress()
+	
+	if pbr.has("baseColorFactor"):
 		var factor = pbr["baseColorFactor"]
 		if factor.size() >= 3:
 			var color = Color(factor[0], factor[1], factor[2], 
 				factor[3] if factor.size() >= 4 else 1.0)
 			set_shader_parameter("albedoColor", color)
+			
 	if pbr.has("metallicRoughnessTexture"):
 		_load_image(pbr["metallicRoughnessTexture"], "ormMap")
+	elif _resources_loaded.has("ormMap"):
+		_resources_loaded["ormMap"] = true
+		_update_progress()
+		
 	if pbr.has("roughnessFactor"):
 		set_shader_parameter("roughness", pbr["roughnessFactor"])
+		
 	if pbr.has("metallicFactor"):
 		set_shader_parameter("metallic", pbr["metallicFactor"])
-
 
 func _load_ibr_material(ibr : Dictionary):
 	if ibr.has("diffuseTexture") and _shader_wants("diffuseMap"):
 		_load_image(ibr["diffuseTexture"], "diffuseMap")
+	elif _resources_loaded.has("diffuseMap"):
+		_resources_loaded["diffuseMap"] = true
+		_update_progress()
+		
 	if ibr.has("specularTexture") and _shader_wants("specularMap"):
 		_load_image(ibr["specularTexture"], "specularMap")
+	elif _resources_loaded.has("specularMap"):
+		_resources_loaded["specularMap"] = true
+		_update_progress()
+		
 	if ibr.has("roughnessTexture") and _shader_wants("roughnessMap"):
 		_load_image(ibr["roughnessTexture"], "roughnessMap")
+	elif _resources_loaded.has("roughnessMap"):
+		_resources_loaded["roughnessMap"] = true
+		_update_progress()
+		
 	if ibr.has("diffuseConstantTexture") and _shader_wants("constantMap"):
 		_load_image(ibr["diffuseConstantTexture"], "constantMap")
-
-
-
+	elif _resources_loaded.has("constantMap"):
+		_resources_loaded["constantMap"] = true
+		_update_progress()
 
 # Override for children
 func _load_specular_weights(weights : Dictionary):

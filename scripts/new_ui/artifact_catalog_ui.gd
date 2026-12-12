@@ -92,7 +92,7 @@ func get_button_for_artifact(data : ArtifactData) -> ArtifactSelectionButton:
 		if artifact_button.data == null:
 			continue
 		
-		if artifact_button.data.name == data.name:
+		if artifact_button.data.name == data.name and artifact_button.data.gltfUri == data.gltfUri:
 			return artifact_button
 	
 	return null
